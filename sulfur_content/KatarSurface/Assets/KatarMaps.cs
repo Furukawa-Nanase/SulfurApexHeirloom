@@ -12,6 +12,8 @@ namespace SulfurKarambit
         {
             var folder = Environment.GetEnvironmentVariable("SULFUR_KATAR_V23");
             if (!string.IsNullOrWhiteSpace(folder)) return folder;
+            var local = Path.Combine(Plugin.PluginDir ?? ".", "runtime_assets", "kobalt_support", "v23_set");
+            if (Directory.Exists(local)) return local;
             return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
                 @"deepseek-harness\default-workspace\apex_rpak\kobalt_search\exported_files\texture\art\mshop\weapons\class\artifact\v23_set");
         }

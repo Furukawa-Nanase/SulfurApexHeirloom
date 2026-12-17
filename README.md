@@ -4,7 +4,7 @@ SULFUR 的 BepInEx 第一人称传家宝 Mod。它把多把 Apex Legends 传家�
 
 > **当前版本：0.0.1 beta（暂定测试版）**
 > 测试环境：SULFUR v1.1.1 / BepInEx 5.4.23.4 / Windows x64 / .NET SDK 8
-> 这是早期测试版。仓库只包含源码与文档，不包含游戏或 Apex Legends 的资源文件。
+> 这是早期测试版。源码仓库只包含源码与文档，不包含游戏或 Apex Legends 的资源文件；GitHub Release 的完整运行包附带裁剪后的运行资产与钴蓝匕首本地依赖，解压即可使用。
 
 ## 已完成内容
 
@@ -43,7 +43,7 @@ SULFUR 的 BepInEx 第一人称传家宝 Mod。它把多把 Apex Legends 传家�
 - 传家宝皮肤/手臂模型尚不完整：艾许双节棍与钴蓝匕首没有多皮肤；手臂只有“虚空行者”。
 - 早期版本中的 `beam_saber`、`twin_razors`、`wraith_whip`、`beam_whip` 等未移植传家宝已从代码中移除，不在本版本内。
 - 部分移动/检视动作的标签音效尚未独立映射；尚未逐个动作核对 Apex 原版全部音效与动画细节。
-- 没有自动化测试、CI 或打包脚本；运行时资产需要使用者自行从游戏/Apex Legends 资源导出并按本地目录布局放置，**仓库和发布包均不附带游戏资源**。
+- 没有自动化测试或 CI；源码仓库不附带运行时资产，GitHub Release 的完整运行包附带裁剪后的运行资产与钴蓝匕首本地依赖（`runtime_assets/kobalt_support`），无需手工配置本地路径。
 - 没有多语言；界面与设置项主要为中文。
 
 ## 已知问题与风险
@@ -60,10 +60,10 @@ SULFUR 的 BepInEx 第一人称传家宝 Mod。它把多把 Apex Legends 传家�
 ## 安装
 
 1. 安装 BepInEx 5.4.23.4（x64）到 SULFUR 游戏目录。
-2. 将编译输出目录（包含 `SulfurKarambit.dll`、`katar.surface`、`runtime_assets`、`sounds` 等）放到 `BepInEx/plugins/SulfurKarambit/`。
+2. 下载 Release 的 `SulfurApexHeirloom-0.0.1-beta-win64.zip`，解压得到 `SulfurKarambit/` 文件夹，将其放到 `BepInEx/plugins/` 下（最终为 `BepInEx/plugins/SulfurKarambit/SulfurKarambit.dll`）。完整包已含 `katar.surface`、`runtime_assets`、`sounds` 和钴蓝匕首本地依赖，无需再放本地资产目录或设置环境变量。
 3. 启动游戏，在 `Options → Mod 设置 → Sulfur Apex Heirloom` 中配置传家宝、按键和效果。
 4. 需要测试房时，在插件目录新建空文件 `TestRoom.txt`；不需要时移除。
-5. 需要完整运行时资产：将导出的 `gmod_apex` 目录放在仓库上一级（与 `sulfur-karambit/` 同级）后执行构建，或用 `-p:GmodApex=<目录>` 指定。
+5. 从源码构建时，将导出的 `gmod_apex` 目录放在仓库上一级（与 `sulfur-karambit/` 同级）后执行构建，或用 `-p:GmodApex=<目录>` 指定；构建出的运行目录需包含上述完整资产才能使用。
 
 ## 从源码构建
 
@@ -90,6 +90,6 @@ CHANGELOG.md                     版本变更与已知问题记录
 
 ## 资产与版权声明
 
-- 本仓库不包含 SULFUR 游戏文件，也不包含 Apex Legends 的模型、贴图、音频等第三方资源。
-- 项目需要本地导出的运行时资产才能完整运行；这些资产受各自版权条款约束，请自行确认来源与使用权限。
+- 源码仓库不包含 SULFUR 游戏文件，也不包含 Apex Legends 的模型、贴图、音频等第三方资源；GitHub Release 的完整运行包包含由游戏/Apex Legends 导出的运行资产。
+- 这些资产受各自版权条款约束，请自行确认来源与使用权限；如权利人不允许分发，请仅使用源码并在本地准备资产。
 - 代码部分为满足 SULFUR 模组功能而编写；如无另行说明，作者保留全部权利。

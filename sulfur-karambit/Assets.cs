@@ -658,6 +658,11 @@ public static class Assets
         {
             string folder = System.Environment.GetEnvironmentVariable("SULFUR_KATAR_MATERIALS");
             if (string.IsNullOrEmpty(folder))
+            {
+                string local = Path.Combine(Plugin.PluginDir ?? ".", "runtime_assets", "kobalt_support", "materials", "katar");
+                if (Directory.Exists(local)) folder = local;
+            }
+            if (string.IsNullOrEmpty(folder))
                 folder = Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.MyDocuments),
                     @"deepseek-harness\default-workspace\gmod_apex\3832955554\materials\apex\katar");
             string file = Path.Combine(folder, key + ".vtf");

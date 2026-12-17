@@ -9,9 +9,18 @@ namespace SulfurKarambit
 {
     public static class KatarProfiles
     {
-        public static string Root => Environment.GetEnvironmentVariable("SULFUR_KATAR_EXPORT") ??
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
-                @"deepseek-harness\default-workspace\apex_rpak\kobalt_search");
+        public static string Root
+        {
+            get
+            {
+                var folder = Environment.GetEnvironmentVariable("SULFUR_KATAR_EXPORT");
+                if (!string.IsNullOrWhiteSpace(folder)) return folder;
+                var local = Path.Combine(Plugin.PluginDir ?? ".", "runtime_assets", "kobalt_support");
+                if (Directory.Exists(local)) return local;
+                return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments),
+                    @"deepseek-harness\default-workspace\apex_rpak\kobalt_search");
+            }
+        }
 
         [DataContract] sealed class Item
         {
