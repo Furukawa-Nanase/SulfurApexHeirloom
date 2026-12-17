@@ -1,0 +1,28 @@
+# C# build output
+**/bin/
+**/obj/
+/build/
+/_pack/
+
+# Local build / runtime assets (not redistributable via this repo)
+runtime_assets/
+sounds/
+heirlooms/
+gmod_apex/
+*.dll
+*.pdb
+*.deps.json
+
+# Local test switches / automation files
+TestRoom.txt
+AutoMenu.txt
+AutoInput.txt
+MeleeTimingProbe.txt
+
+# Editor / OS
+.vs/
+.idea/
+*.user
+*.suo
+.DS_Store
+Thumbs.db
